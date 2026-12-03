@@ -1,10 +1,10 @@
 {
-  "app_version": "22.30",
+  "app_version": "22.31",
   "bridge_revision": 27,
-  "version": "7.62.1",
-  "commit": "d879ef83bc401decb5ac8e2b03b5c973c18db5d9",
+  "version": "7.78.0",
+  "commit": "be269bb8ce92bd983bb9210636accbbc88060b70",
   "dependencies": {
-    "FFmpegBuild": "3.14.0",
+    "FFmpegBuild": "3.19.3",
     "SMBClient": "0.3.1",
     "LibDovi": "2.2.0",
     "LibTrueHD": "3.2.0"

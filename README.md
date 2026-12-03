@@ -12,7 +12,7 @@ Dolby Vision, HDR10, Dolby Atmos, Arabic subtitles, and the Dex Hub interface in
 
 ### What it is
 A modified Kodi 22 for Apple TV with:
-- **Aether 7.47.0** as the default player: Dolby Vision, HDR10 and HLG (source and display permitting), H.264, HEVC and AV1, automatic frame rate matching.
+- **Aether 7.78.0** as the default player: Dolby Vision, HDR10 and HLG (source and display permitting), H.264, HEVC and AV1, automatic frame rate matching.
 - **Dolby Atmos and DTS:X:** E-AC-3 JOC automatically. TrueHD Atmos and DTS:X keep their heights: they are rendered to Apple spatial audio (APAC) and output as Dolby MAT, at 7.1.4 by default, or your own speaker layout picked in settings (5.1.2 to 9.1.6, or off for the lossless 7.1). This is not raw TrueHD or DTS passthrough. Needs tvOS 26.
 - **Three ways to play:** Aether, Kodi's own player, or an external app (Infuse, VidHub, SenPlayer, VLC, Native Player, Outplayer or nPlayer) with resume and subtitle hand-off where the app takes them.
 - **Dex Hub add-on and skin** installed on first launch, with Arabic subtitle fonts.

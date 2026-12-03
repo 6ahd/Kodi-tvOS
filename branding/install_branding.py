@@ -43,6 +43,11 @@ def imageset(folder, image, scale):
                                     'info': INFO})
 
 
+# 22.31: the app icon is Kodi's own with "Dex" under the mark (make_kodi_icon.py,
+# kept in branding/icon); without that folder the drawn Dex Hub icon is used
+ICON = Path(__file__).resolve().parent / 'icon'
+
+
 def stack(name, width, height, scale):
     folder = brand / (name + '.imagestack')
     if folder.exists():
@@ -50,7 +55,8 @@ def stack(name, width, height, scale):
     layers = []
     for layer in ('front', 'middle', 'back'):
         title = layer.capitalize() + '.imagestacklayer'
-        imageset(folder / title / 'Content.imageset', rendered / f'{name}-{layer}.png', scale)
+        image = ICON / f'{name}-{layer}.png'
+        imageset(folder / title / 'Content.imageset', image if image.is_file() else rendered / f'{name}-{layer}.png', scale)
         write(folder / title / 'Contents.json', {'info': INFO})
         layers.append({'filename': title})
     write(folder / 'Contents.json', {'layers': layers, 'info': INFO,

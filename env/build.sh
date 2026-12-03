@@ -63,6 +63,16 @@ if [ ! -f "$KODI_BUILD/CMakeCache.txt" ]; then
 else
   (cd "$KODI_BUILD" && cmake . > "$BUILD/kodi-configure.log" 2>&1)
 fi
+# Xcode 27: the SDK's own usr/include as a -I path (CMake's iconv/zlib/mdns
+# finds) is searched before libc++'s headers and breaks every C++ file.
+"$PYTHON" - "$KODI_BUILD/kodi.xcodeproj/project.pbxproj" <<'PY'
+import re, sys
+p = sys.argv[1]
+s = open(p).read()
+n = re.sub(r',?/Applications/Xcode\.app/Contents/Developer/Platforms/AppleTVOS\.platform/Developer/SDKs/AppleTVOS[0-9.]*\.sdk/usr/include(?=[,"])', '', s)
+if n != s:
+    open(p, 'w').write(n)
+PY
 (cd "$KODI_BUILD" && xcodebuild -target kodi -configuration Release -jobs "$(sysctl -n hw.ncpu)" \
   TVOS_DEPLOYMENT_TARGET="$MINIMUM" MODULE_CACHE_DIR="$CLANG_MODULE_CACHE_PATH" COMPILER_INDEX_STORE_ENABLE=NO \
   CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build > "$BUILD/kodi-build.log" 2>&1) \
