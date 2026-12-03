@@ -1,6 +1,6 @@
 {
-  "app_version": "22.32",
-  "bridge_revision": 27,
+  "app_version": "22.33",
+  "bridge_revision": 28,
   "version": "7.78.0",
   "commit": "be269bb8ce92bd983bb9210636accbbc88060b70",
   "dependencies": {

@@ -495,8 +495,13 @@ private final class EmbeddedSession {
     // MARK: Picture in Picture (v21.43)
     // tvOS PiP needs an AVPlayerLayer: only Aether's native path has one. The software
     // path cannot float on tvOS (AVKit ignores sample-buffer sources, FB9751461).
-    private func preparePictureInPicture() {
+    // Bridge 28: made only when the player bar's PiP button asks for it, and
+    // dropped when the window closes. A controller kept on the playing layer let
+    // tvOS float the video in PiP on its own when Back left the player; now Back
+    // leaves it playing behind Kodi's pages, as on other platforms.
+    private func preparePictureInPicture(create: Bool = false) {
         guard AVPictureInPictureController.isPictureInPictureSupported() else { return }
+        guard create || pip != nil || pipWantedUntil != nil else { return }
         guard let layer = engine.nativePlayerLayer else {
             if pip != nil && !pictureInPictureActive { pip = nil }
             return
@@ -527,7 +532,7 @@ private final class EmbeddedSession {
             pip.stopPictureInPicture()
             return false
         }
-        preparePictureInPicture()
+        preparePictureInPicture(create: true)
         guard let pip else {
             NSLog("DexAetherBridge: Picture in Picture needs Aether's native path")
             return false
@@ -547,6 +552,13 @@ private final class EmbeddedSession {
         engine.pictureInPictureActive = active
         if !active {
             NotificationCenter.default.post(name: Notification.Name("DexAetherPictureInPictureDidStop"), object: nil)
+            // Not from inside AVKit's own callback: on the next turn of the run loop.
+            Task { @MainActor [weak self] in
+                guard let self, !self.pictureInPictureActive, self.pipWantedUntil == nil else { return }
+                self.pip?.delegate = nil
+                self.pip = nil
+                self.pipDelegate = nil
+            }
         }
         // The 10 Hz timer publishes it; no publish() here, AVKit may call in from one.
     }
